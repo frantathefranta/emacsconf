@@ -828,3 +828,6 @@ further interactive input rather than completing synchronously."
 
 ;; Disable mouse highlighting
 (setq mouse-highlight nil)
+
+(after! literate-calc-mode
+  (add-hook 'org-mode-hook #'literate-calc-minor-mode))
