@@ -22,6 +22,10 @@
 ;;
 (when (doom-font-exists-p "Aporetic Sans Mono")
   (setq doom-font                (font-spec :name "Aporetic Sans Mono" :width 'regular :size 18 :slant 'normal)))
+;; Maximize new macOS frames without entering native fullscreen.
+(when (eq system-type 'darwin)
+  (setf (alist-get 'fullscreen default-frame-alist) 'maximized))
+
 ;; Daemon startup has no graphical frame in which to initialize icon fonts.
 (defun franta/load-fonts-in-client (frame)
   "Reload Doom fonts when graphical client FRAME is created."
@@ -341,11 +345,9 @@ Leave custom categories and journal labels unchanged."
 ;; Example usage:
 ;; (franta/extract-artist-and-album-names-from-url "https://musicbrainz.org/release-group/242741bf-182e-45d9-9276-5af8d1b31ad9")
 (after! eglot
-  (add-hook 'nix-mode-hook
-            (lambda ()
-              (setq eglot-workspace-configuration
-                    '(:nil (:nix (:flake (:autoArchive t :autoEvalInputs t ))))))))
-
+  (setq-default eglot-workspace-configuration
+                '(:nil (:nix (:flake (:autoArchive t
+                                      :autoEvalInputs t))))))
 (use-package! magit-todos
   :after magit
   :config (magit-todos-mode 1))
