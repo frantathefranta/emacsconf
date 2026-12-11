@@ -484,6 +484,11 @@ Leave custom categories and journal labels unchanged."
                       (smtpmail-smtp-user     . "ozzfranta@gmail.com")
                       (user-mail-address      . "ozzfranta@gmail.com")))
 
+(load! "nono-mode")
+(add-hook 'find-file-hook #'nono-mode-maybe)
+(map! :leader
+      :desc "Open nono profile" "f N" #'nono-open-profile)
+
 (load! "~/git/bird-mode/bird-mode.el")
 (add-hook 'bird-mode-hook #'eglot-ensure)
 
